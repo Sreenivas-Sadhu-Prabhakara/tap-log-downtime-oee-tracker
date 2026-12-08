@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Tap-to-log downtime and OEE tracker for small machine shops · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app: a tablet beside each machine, one tap on a reason when it stops, and the app works out OEE (availability × performance × quality) and a Pareto of where the time went. Data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Tap-to-log downtime and OEE tracker for small machine shops">
+<meta property="og:description" content="One tap on 'no material', 'tool change', 'no power', 'breakdown' or 'no operator' when a machine stops. OEE and the real bottleneck, worked out on the device.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">downtime &amp; OEE</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Manufacturing · India + Philippines</div>
+      <h1>Tap-to-log downtime and OEE tracker for small machine shops</h1>
+      <p class="lede">Machines sit idle for &ldquo;no material&rdquo;, &ldquo;tool change&rdquo;, &ldquo;no power&rdquo;, &ldquo;breakdown&rdquo; or &ldquo;no operator&rdquo;, and nobody writes it down. Put a cheap tablet beside each machine. When it stops, the operator taps why. The app works out OEE and shows which loss is costing you the most output.</p>
+      <div class="who">
+        <span class="pill">Shops with 3&ndash;30 machines whose owners don&rsquo;t know why output is low</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>Each machine gets one screen, meant to be left open on a tablet beside it or on the operator&rsquo;s phone. The screen is mostly big buttons, one per reason: <strong>No material, Tool change, No power, Breakdown, No operator, Setup / changeover, Quality check, Other stop</strong>, plus two planned ones, <strong>Planned break</strong> and <strong>Planned maintenance</strong>.</p>
+        <p>When the machine stops, the operator taps the reason. The banner turns red and starts counting. When it runs again, one more tap on <strong>Running again</strong>. If the reason changes partway (it broke down, then waited for a fitter), tapping the new reason closes the first stop and opens the next. A machine is only ever stopped for one reason at a time.</p>
+        <p>At the end of the shift someone enters two numbers: parts made and parts rejected. That is all the app needs to work out OEE for the shift. It also builds a <strong>Pareto of the losses</strong>: every reason ranked by minutes lost, with a running total, so the one or two causes that make up most of the lost time sit at the top.</p>
+
+        <h2>How OEE is worked out</h2>
+        <p>The standard definitions, as used in TPM:</p>
+        <ul>
+          <li><strong>Planned production time</strong> = shift time &minus; planned stops (breaks, planned maintenance)</li>
+          <li><strong>Run time</strong> = planned production time &minus; unplanned stops</li>
+          <li><strong>Availability</strong> = run time &divide; planned production time</li>
+          <li><strong>Performance</strong> = ideal cycle time &times; parts made &divide; run time</li>
+          <li><strong>Quality</strong> = good parts &divide; parts made</li>
+          <li><strong>OEE</strong> = availability &times; performance &times; quality</li>
+        </ul>
+        <p>The <em>ideal cycle time</em> is the fastest the machine makes one part of your usual job, and you set it once per machine. Stops that began before the shift or run past its end only count for the minutes inside the shift. A breakdown left running overnight still counts against the morning shift. Speed loss (slow cycles and the short stops nobody taps) and quality loss (time spent making rejects) go into the Pareto as lost minutes too, so every minute between planned production time and fully productive time is accounted for.</p>
+
+        <h2>Worked example</h2>
+        <p>One CNC lathe, one 8-hour shift from 06:00 to 14:00. Ideal cycle time 30&nbsp;s. The operator tapped: <em>No material</em> 07:00&ndash;07:40, <em>Tool change</em> 09:00&ndash;09:15, <em>Planned break</em> 10:00&ndash;10:30, <em>Breakdown</em> 11:00&ndash;11:45, <em>Tool change</em> 12:30&ndash;12:40. At the end of the shift: 600 parts made, 24 rejected.</p>
+      </div>
+      <table class="breakdown">
+        <tr><th>Step</th><th class="num">Value</th></tr>
+        <tr><td>Shift time</td><td class="num">480 min</td></tr>
+        <tr class="sub"><td>&minus; planned break</td><td class="num">30 min</td></tr>
+        <tr><td>Planned production time</td><td class="num">450 min</td></tr>
+        <tr class="sub"><td>&minus; unplanned stops (40 + 15 + 45 + 10)</td><td class="num">110 min</td></tr>
+        <tr><td>Run time</td><td class="num">340 min</td></tr>
+        <tr><td>Availability = 340 &divide; 450</td><td class="num">75.6%</td></tr>
+        <tr><td>Performance = 600 &times; 30 s (300 min) &divide; 340</td><td class="num">88.2%</td></tr>
+        <tr><td>Quality = 576 &divide; 600</td><td class="num">96.0%</td></tr>
+        <tr class="total"><td>OEE = 75.6% &times; 88.2% &times; 96.0% = 288 min fully productive &divide; 450</td><td class="num">64.0%</td></tr>
+      </table>
+      <div class="prose">
+        <p>Where the 162 lost minutes went, biggest first:</p>
+      </div>
+      <table class="breakdown">
+        <tr><th>Loss</th><th class="num">Minutes</th><th class="num">Share</th><th class="num">Running total</th></tr>
+        <tr><td>Breakdown (1 stop)</td><td class="num">45</td><td class="num">27.8%</td><td class="num">27.8%</td></tr>
+        <tr><td>No material (1 stop)</td><td class="num">40</td><td class="num">24.7%</td><td class="num">52.5%</td></tr>
+        <tr><td>Slow running (speed loss): 340 &minus; 300</td><td class="num">40</td><td class="num">24.7%</td><td class="num">77.2%</td></tr>
+        <tr><td>Tool change (2 stops)</td><td class="num">25</td><td class="num">15.4%</td><td class="num">92.6%</td></tr>
+        <tr><td>Rejected parts (quality loss): 24 &times; 30 s</td><td class="num">12</td><td class="num">7.4%</td><td class="num">100.0%</td></tr>
+      </table>
+      <div class="prose">
+        <p>Breakdowns and material shortages together are more than half the lost time on this machine. That points to maintenance and stores, not the operator. This exact example is one of the app&rsquo;s unit tests.</p>
+
+        <h2>How to use it on the floor</h2>
+        <ol class="steps">
+          <li>Add each machine once, with its ideal cycle time in seconds per part.</li>
+          <li>Open the machine on the tablet beside it and press <strong>Start shift</strong> (4, 6, 8, 10 or 12 hours).</li>
+          <li>Whenever it stops, tap the reason. When it runs, tap <strong>Running again</strong>.</li>
+          <li>At the end of the shift, enter parts made and parts rejected.</li>
+          <li>Open <strong>Report</strong> for today, 7 days or 30 days, for one machine or all of them. Machines are listed lowest OEE first, so the bottleneck is the first row.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or tablet, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/tap-log-downtime-oee-tracker.git
+cd tap-log-downtime-oee-tracker
+
+flutter pub get
+flutter run                 # on a connected phone/tablet or emulator
+
+flutter test                # the OEE, Pareto and storage rules
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the device, holding your machines, shifts and stops. There is no account, no server, no sync and no analytics, and the app makes no network calls. Settings has <strong>Copy every stop (CSV)</strong> and <strong>Copy every shift with its OEE (CSV)</strong> so you can paste the record into a spreadsheet.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>One tap per stop</h3><p>Big reason buttons that work with a gloved finger. Tapping a new reason closes the old stop. Tapping the same one twice does nothing.</p></div>
+        <div class="feat"><h3>Readable from across the shop</h3><p>Green when running, red when stopped (with the reason and how long), grey for a planned break or no shift.</p></div>
+        <div class="feat"><h3>Honest OEE</h3><p>A shift nobody has counted is left out of OEE rather than dragging it to zero. If performance comes out over 100%, the app says the cycle time or the count is wrong instead of hiding it.</p></div>
+        <div class="feat"><h3>Pareto of losses</h3><p>Every downtime reason plus speed loss and quality loss, as minutes. Ranked biggest first, with share, running total and number of stops.</p></div>
+        <div class="feat"><h3>Every machine compared</h3><p>OEE, availability, performance and quality per machine, lowest OEE first.</p></div>
+        <div class="feat"><h3>Works with no signal</h3><p>Offline from top to bottom. No account, no login, nothing to load.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does <strong>not read the machine</strong>. There are no sensors and no PLC or spindle-load connection, so it only knows about stops someone tapped. Short stops nobody taps still show up, but only as speed loss, not under a reason.</p>
+        <p>There is <strong>no cloud sync</strong>. Each tablet keeps its own record, so with one tablet per machine you get one report per tablet. For a whole-shop report, log every machine on one device (a supervisor&rsquo;s phone works) or combine the CSV exports in a spreadsheet. There is no automatic backup: if a device is wiped, its record goes with it.</p>
+        <p>The reason list is fixed. &ldquo;Planned break&rdquo; and &ldquo;Planned maintenance&rdquo; are the only planned stops, and everything else, setup and tool change included, counts as an availability loss, which is the common OEE convention. One ideal cycle time per machine is assumed for a whole shift, so a shift that runs several different parts gets an approximate performance figure. Stops can be deleted but not edited, and a stop that was never tapped cannot be added afterwards.</p>
+        <p>No statutory rule applies here. OEE is a management measure, not a regulatory one, and this app files nothing with anyone.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
